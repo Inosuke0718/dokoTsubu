@@ -12,7 +12,8 @@ import model.Mutter;
 
 public class MuttersDAO {
   // データベース接続に使用する情報
-  private final String JDBC_URL = "jdbc:h2:tcp://localhost/~/dokoTsubu";
+  private final String JDBC_URL = "jdbc:h2:tcp://localhost/~/dokoTsubu"; // H2のTCP（サーバー）モードでの接続
+  // private final String JDBC_URL = "jdbc:h2:~/dokoTsubu"; // Embedded mode
   private final String DB_USER = "sa";
   private final String DB_PASS = "";
 

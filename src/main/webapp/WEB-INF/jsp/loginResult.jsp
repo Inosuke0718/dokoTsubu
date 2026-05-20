@@ -1,10 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" 
     pageEncoding="UTF-8" %>
-<%@ page import="model.User" %>
-<%
-// セッションスコープからユーザー情報を取得
-User loginUser = (User) session.getAttribute("loginUser");
-%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -13,13 +9,16 @@ User loginUser = (User) session.getAttribute("loginUser");
 </head>
 <body>
 <h1>どこつぶログイン</h1>
-<% if(loginUser != null) { %>
-  <p>ログインに成功しました</p>
-  <p>ようこそ<%= loginUser.getName() %>さん</p>
-  <a href="Main">つぶやき投稿・閲覧へ</a>
-<% } else { %>
-  <p>ログインに失敗しました</p>
-  <a href="index.jsp">トップへ</a>
-<% } %>
+<c:choose>
+  <c:when test="${not empty loginUser}">
+    <p>ログインに成功しました</p>
+    <p>ようこそ<c:out value="${loginUser.name}" />さん</p>
+    <a href="Main">つぶやき投稿・閲覧へ</a>
+  </c:when>
+  <c:otherwise>">
+    <p>ログインに失敗しました</p>
+    <a href="index.jsp">トップへ</a>
+  </c:otherwise>
+</c:choose>
 </body>
 </html>
